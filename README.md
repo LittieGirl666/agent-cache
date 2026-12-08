@@ -134,7 +134,7 @@ cd ~/projects/agent-survey && codex
 - **只有一份缓存，后写覆盖先写：** 三个会话里谁最后 `post-cache`，就留下谁的内容。
 - **本机要保持在线：** 本机断开 Tailscale 或休眠时，Codex 的 post/pull 会失败。
 - **Codex 这条链路还没实测：** 本机的 agy 和 Claude 已经实测通过。
-- **Oracle 上装的是旧版：** 它是 12-07 下午安装的，提示文字是中文，功能相同。想和本机统一，可执行 `pipx install --force ~/projects/agent-cache`。
+- **Oracle 上是可编辑安装：** 它用 `pipx install -e` 安装，直接运行项目目录里的源码，所以挪动项目目录后要重装：`pipx install --force -e ~/projects/agent-cache`。
 
 刚才被你打断的"准备脚本"调研只查了资料，没有写入任何文件。需要的话，Oracle 上那 3 条命令我可以替你执行；Codex 的信任确认仍要你来做。
 
