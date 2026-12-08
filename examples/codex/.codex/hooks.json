@@ -1,0 +1,7 @@
+{
+  "hooks": {
+    "Stop": [{"hooks": [{"type": "command", "command": "agent-cache hook codex"}]}],
+    "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "agent-cache hook codex", "additionalContextLimit": 0}]}],
+    "SessionEnd": [{"hooks": [{"type": "command", "command": "agent-cache hook codex"}]}]
+  }
+}

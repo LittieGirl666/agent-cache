@@ -1,0 +1,4 @@
+[mcp_servers.shared_cache]
+command = "agent-cache"
+args = ["connect"]
+env_vars = ["AGENT_CACHE_HOME", "SSH_AUTH_SOCK"]

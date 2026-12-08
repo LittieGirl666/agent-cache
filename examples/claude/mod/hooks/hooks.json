@@ -1,0 +1,7 @@
+{
+  "modules": ["./register.js"],
+  "hooks": {
+    "Stop": [{"hooks": [{"type": "command", "command": "agent-cache hook claude"}]}],
+    "SessionEnd": [{"hooks": [{"type": "command", "command": "agent-cache hook claude"}]}]
+  }
+}
