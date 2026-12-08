@@ -4,7 +4,7 @@
 
 ## 安装与启用
 
-缓存主机和运行 harness 的主机都需要 Python 3.11+。在项目根目录执行 `pipx install ./agent-cache`（已有虚拟环境可用 `python -m pip install ./agent-cache`）。启动 harness 的环境要能在 PATH 找到安装后的 `agent-cache`。默认本机槽位是 `~/.local/state/agent-cache/latest`。
+缓存主机和运行 harness 的主机都需要 Python 3.11+。在仓库根目录执行 `pipx install .`（已有虚拟环境可用 `python -m pip install .`）。启动 harness 的环境要能在 PATH 找到安装后的 `agent-cache`。默认本机槽位是 `~/.local/state/agent-cache/latest`。
 
 * **Codex**：把 `examples/codex/.codex/` 里的配置合入工作区的同名目录，启动 Codex 并按宿主要求信任项目及 hooks。
 * **Claude Code**：把 `examples/claude/.mcp.json` 合入工作区，使用 `claude --plugin-dir /绝对路径/agent-cache/examples/claude/mod` 开启会话。使用支持 Mods 和 composer 来源标记的 CLI。
@@ -12,7 +12,7 @@
 
 只需添加示例中的命名项，不要覆盖已有配置。会话指令只识别独立的小写关键字 `post-cache` 和 `pull-cache`；普通的 `post`、`git pull` 或更长的名称如 `post-cache-old` 都不会触发。同一条输入包含两个关键字时，先发布、后拉取。
 
-要在已登录 Codex 的主机终端运行一次本机交接，在项目根目录执行 `python3 agent-cache/examples/codex_handoff.py`。它用两个不保存历史的会话，先交接初稿，再交接修订稿，使用独立的临时槽位。
+要在已登录 Codex 的主机终端运行一次本机交接，在仓库根目录执行 `python3 examples/codex_handoff.py`。它用两个不保存历史的会话，先交接初稿，再交接修订稿，使用独立的临时槽位。
 
 ## 从另一台主机接入
 
@@ -40,7 +40,7 @@
 
 ```bash
 cd "$(mktemp -d)"
-cp -r /home/ubuntu/projects/agent-coordination/agent-cache/examples/codex/.codex .
+cp -r /home/ubuntu/projects/agent-cache/examples/codex/.codex .
 AGENT_CACHE_HOME="$HOME/.local/state/agent-cache-demo" codex
 ```
 
@@ -50,7 +50,7 @@ AGENT_CACHE_HOME="$HOME/.local/state/agent-cache-demo" codex
 
 ```bash
 cd "$(mktemp -d)"
-scp -r cache-host:/home/ubuntu/projects/agent-coordination/agent-cache .
+scp -r cache-host:/home/ubuntu/projects/agent-cache .
 pipx install ./agent-cache                 # B 已安装同一版本可跳过
 export PATH="$HOME/.local/bin:$PATH"
 export AGENT_CACHE_HOME="$PWD"
@@ -100,7 +100,7 @@ ssh -T -o BatchMode=yes mac /Users/renter/.local/bin/agent-cache --help
 mkdir -p ~/.local/state/agent-cache && echo '["ssh","-T","-o","BatchMode=yes","mac","/Users/renter/.local/bin/agent-cache","serve","--slot","/Users/renter/.local/state/agent-cache/latest"]' > ~/.local/state/agent-cache/target.json
 
 # 3. 建 Codex 的工作目录，放入钩子配置
-mkdir -p ~/projects/agent-survey/.codex && cp ~/projects/agent-coordination/agent-cache/examples/codex/.codex/hooks.json ~/projects/agent-survey/.codex/
+mkdir -p ~/projects/agent-survey/.codex && cp ~/projects/agent-cache/examples/codex/.codex/hooks.json ~/projects/agent-survey/.codex/
 ```
 
 如果第 1 条打印出了用法以外的文字，多半是本机 zsh 的启动文件有输出，会破坏通信，需要先把那段输出去掉。
@@ -111,7 +111,7 @@ mkdir -p ~/projects/agent-survey/.codex && cp ~/projects/agent-coordination/agen
 # 本机终端 A
 cd ~/projects/agent-survey && agy
 # 本机终端 B
-cd ~/projects/agent-survey && claude --plugin-dir ~/projects/agent-coordination/agent-cache/examples/claude/mod
+cd ~/projects/agent-survey && claude --plugin-dir ~/projects/agent-cache/examples/claude/mod
 # Oracle 终端
 cd ~/projects/agent-survey && codex
 ```
@@ -134,6 +134,10 @@ cd ~/projects/agent-survey && codex
 - **只有一份缓存，后写覆盖先写：** 三个会话里谁最后 `post-cache`，就留下谁的内容。
 - **本机要保持在线：** 本机断开 Tailscale 或休眠时，Codex 的 post/pull 会失败。
 - **Codex 这条链路还没实测：** 本机的 agy 和 Claude 已经实测通过。
-- **Oracle 上装的是旧版：** 它是 12-07 下午安装的，提示文字是中文，功能相同。想和本机统一，可执行 `pipx install --force ~/projects/agent-coordination/agent-cache`。
+- **Oracle 上装的是旧版：** 它是 12-07 下午安装的，提示文字是中文，功能相同。想和本机统一，可执行 `pipx install --force ~/projects/agent-cache`。
 
 刚才被你打断的"准备脚本"调研只查了资料，没有写入任何文件。需要的话，Oracle 上那 3 条命令我可以替你执行；Codex 的信任确认仍要你来做。
+
+## 许可证
+
+MIT，见 [LICENSE](LICENSE)。
