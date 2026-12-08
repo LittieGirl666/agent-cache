@@ -148,7 +148,7 @@ cd ~/projects/agent-survey && codex
 | Claude Code | 工作目录放 `CLAUDE.md`，内容只有一行 `@AGENTS.md` |
 | Codex | 自动读取工作目录的 `AGENTS.md`；在另一台主机上运行时，拷一份到它的工作目录 |
 
-`AGENTS.md` 全文：
+`AGENTS.md` 全文（即仓库中的 `examples/AGENTS.md`）：
 
 ```markdown
 # Multi-agent discussion and review (agent-cache)
@@ -173,6 +173,7 @@ The user triggers every handoff: `post-cache` publishes your previous reply, and
 以 agent-survey 为例（Codex 在 Oracle 上）：
 
 ```bash
+cp ~/projects/agent-cache/examples/AGENTS.md ~/projects/agent-survey/
 echo '@AGENTS.md' > ~/projects/agent-survey/CLAUDE.md
 scp ~/projects/agent-survey/AGENTS.md oracle:projects/agent-survey/
 ```
